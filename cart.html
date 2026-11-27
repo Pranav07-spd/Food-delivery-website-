@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Review your Food Factory order and continue to checkout.">
+  <title>Your Cart | The Food Factory</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ordering.css">
+</head>
+<body class="order-body">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="The Food Factory home"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track-order.html">Track order</a></li>
+        <li><a href="account.html"><span data-account-link>Sign in</span></a></li>
+      </ul>
+      <a class="cart-button" href="cart.html" aria-current="page" aria-label="Cart, 0 items"><span aria-hidden="true">🛍</span><span>Cart</span><span class="cart-count" aria-live="polite">0</span></a>
+    </nav>
+  </header>
+
+  <main class="order-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Your cart</span></nav>
+      <div class="page-intro">
+        <p class="page-eyebrow">Almost there</p>
+        <h1>Your basket.</h1>
+        <p>Take a final look at your order. You can update quantities or keep exploring the menu.</p>
+      </div>
+
+      <section class="empty-state basket-panel" id="cart-signin-required" hidden>
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h2>Sign in before you start ordering.</h2>
+        <p>Your menu is open to browse, but a demo profile is needed to build your basket and check out.</p>
+        <a class="button" href="account.html?return=cart.html">Sign in to continue <span aria-hidden="true">&nbsp;→</span></a>
+        <p class="account-note">Demo sign-in only. No password or real account is used.</p>
+      </section>
+
+      <section class="empty-state basket-panel" id="cart-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h2>Your basket is waiting for something good.</h2>
+        <p>Browse the menu and add a favourite to get started.</p>
+        <a class="button" href="menu.html">Explore the menu</a>
+      </section>
+
+      <div class="basket-layout" id="cart-contents" hidden>
+        <section class="basket-panel" aria-labelledby="basket-title">
+          <div class="panel-heading">
+            <h2 id="basket-title">Your items</h2>
+            <span id="cart-item-count">0 items</span>
+          </div>
+          <div id="cart-items"></div>
+          <a class="continue-link" href="menu.html">← Continue shopping</a>
+        </section>
+
+        <aside class="summary-card" id="cart-summary" aria-labelledby="summary-title" hidden>
+          <h2 id="summary-title">Order summary</h2>
+          <div class="summary-row"><span>Item total</span><strong id="subtotal-value">₹0</strong></div>
+          <div class="summary-row"><span>Delivery</span><strong id="delivery-value">₹0</strong></div>
+          <div class="summary-row"><span>Platform fee</span><strong id="platform-fee-value">₹0</strong></div>
+          <div class="summary-row"><span>Discount</span><strong id="discount-value">₹0</strong></div>
+          <div class="delivery-note">Free delivery on orders of ₹499 or more.</div>
+          <div class="coupon-row">
+            <label class="sr-only" for="coupon-code">Promo code</label>
+            <input id="coupon-code" type="text" placeholder="Promo code" autocomplete="off">
+            <button type="button" id="apply-coupon">Apply</button>
+          </div>
+          <p class="coupon-message" id="coupon-message" aria-live="polite"></p>
+          <p class="summary-caption">Try code WELCOME10 for 10% off.</p>
+          <div class="summary-row total"><span>To pay</span><strong id="total-value">₹0</strong></div>
+          <a class="button" href="checkout.html">Continue to checkout <span aria-hidden="true">&nbsp;→</span></a>
+          <p class="summary-caption">Secure checkout · Demo order only</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="order-footer">
+    <div class="order-footer-inner container">
+      <div class="order-footer-brand">
+        <a class="footer-brand" href="index.html"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+        <p class="order-footer-note">A little taste of happy, made fresh. Demo ordering only; no real orders are processed.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track order</a>
+        <a href="account.html">My account</a>
+        <a href="support.html">Help &amp; support</a>
+        <a href="index.html#about">Our story</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="order-footer-bottom container">
+      <span>© <span id="year"></span> The Food Factory</span>
+      <span>Prepared with care, served with warmth.</span>
+    </div>
+  </footer>
+  <script src="ordering.js"></script>
+</body>
+</html>

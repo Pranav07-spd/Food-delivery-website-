@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the full Food Factory menu: fresh favourites, Indian classics, drinks, and desserts.">
+  <title>Our Menu | The Food Factory</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ordering.css">
+</head>
+<body class="order-body">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="The Food Factory home"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" aria-current="page">Menu</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track-order.html">Track order</a></li>
+        <li><a href="account.html"><span data-account-link>Sign in</span></a></li>
+      </ul>
+      <a class="cart-button" href="cart.html" aria-label="Cart, 0 items"><span aria-hidden="true">🛍</span><span>Cart</span><span class="cart-count" aria-live="polite">0</span></a>
+    </nav>
+  </header>
+
+  <main class="order-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Menu</span></nav>
+      <div class="page-intro">
+        <p class="page-eyebrow">Good things, made fresh</p>
+        <h1>Find your new favourite.</h1>
+        <p>Browse freely, then sign in to your demo profile when you're ready to start an order.</p>
+      </div>
+
+      <div class="menu-tools">
+        <label class="search-field">
+          <span aria-hidden="true">⌕</span>
+          <input id="menu-search" type="search" placeholder="Search menu items, ingredients..." aria-label="Search menu items">
+        </label>
+        <label>
+          <span class="sr-only">Sort menu</span>
+          <select class="sort-select" id="menu-sort" aria-label="Sort menu">
+            <option value="popular">Sort: Popular</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+            <option value="price-low">Price: Low to high</option>
+            <option value="price-high">Price: High to low</option>
+            <option value="category">Category</option>
+            <option value="quickest">Preparation time: Quickest first</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="page-eyebrow">Browse by menu category</p>
+      <div class="order-filters menu-category-filters" role="group" aria-label="Filter menu by category">
+        <button class="menu-category-filter" type="button" data-menu-category="All" aria-pressed="true">All categories</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Starters" aria-pressed="false">Starters</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Street Food" aria-pressed="false">Street food</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Main Courses" aria-pressed="false">Main courses</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Biryani & Rice" aria-pressed="false">Biryani &amp; rice</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Bowls & Salads" aria-pressed="false">Bowls &amp; salads</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Pizza & Pasta" aria-pressed="false">Pizza &amp; pasta</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Burgers & Wraps" aria-pressed="false">Burgers &amp; wraps</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Veg" aria-pressed="false">Veg</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Non-Veg" aria-pressed="false">Non-Veg</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Desserts" aria-pressed="false">Desserts</button>
+        <button class="menu-category-filter" type="button" data-menu-category="Beverages" aria-pressed="false">Beverages</button>
+      </div>
+
+      <p class="page-eyebrow" id="result-count" aria-live="polite"></p>
+      <div class="menu-grid" id="all-menu"></div>
+      <p class="app-message" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="order-footer">
+    <div class="order-footer-inner container">
+      <div class="order-footer-brand">
+        <a class="footer-brand" href="index.html"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+        <p class="order-footer-note">A little taste of happy, made fresh. Demo ordering only; no real orders are processed.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track order</a>
+        <a href="account.html">My account</a>
+        <a href="support.html">Help &amp; support</a>
+        <a href="index.html#about">Our story</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="order-footer-bottom container">
+      <span>© <span id="year"></span> The Food Factory</span>
+      <span>Prepared with care, served with warmth.</span>
+    </div>
+  </footer>
+  <script src="ordering.js"></script>
+</body>
+</html>

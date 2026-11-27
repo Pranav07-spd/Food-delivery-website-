@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Food Factory demo profile, saved addresses, favorites, and order history.">
+  <title>My Account | The Food Factory</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ordering.css">
+</head>
+<body class="order-body">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="The Food Factory home"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track-order.html">Track order</a></li>
+        <li><a href="account.html" aria-current="page"><span data-account-link>Sign in</span></a></li>
+      </ul>
+      <a class="cart-button" href="cart.html" aria-label="Cart, 0 items"><span aria-hidden="true">🛍</span><span>Cart</span><span class="cart-count" aria-live="polite">0</span></a>
+    </nav>
+  </header>
+
+  <main class="order-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>My account</span></nav>
+      <div class="page-intro">
+        <p class="page-eyebrow">Your Food Factory</p>
+        <h1>Your account.</h1>
+        <p>Keep your favourites, delivery details, and demo orders together on this device.</p>
+      </div>
+
+      <section class="account-panel" id="account-guest" hidden>
+        <h2>Sign in to your demo profile</h2>
+        <p class="account-note">This is a local demo profile, not secure authentication. No password is requested or stored, and your details stay in this browser.</p>
+        <form class="account-form" id="profile-form">
+          <label for="profile-name">Your name
+            <input id="profile-name" name="name" type="text" autocomplete="name" minlength="2" placeholder="e.g. Alex Sharma" required>
+          </label>
+          <label for="profile-email">Email address
+            <input id="profile-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <button class="button" type="submit">Sign in &amp; continue <span aria-hidden="true">&nbsp;→</span></button>
+        </form>
+      </section>
+
+      <section class="account-dashboard" id="account-dashboard" hidden>
+        <div class="account-heading">
+          <div>
+            <h2 id="account-welcome">Welcome.</h2>
+            <p id="account-email"></p>
+          </div>
+          <button class="button button-secondary" id="sign-out" type="button">Sign out</button>
+        </div>
+
+        <section class="account-section" aria-labelledby="orders-heading">
+          <h2 id="orders-heading">Your orders</h2>
+          <p class="empty-inline" id="account-no-orders" hidden>No demo orders yet. Once you place one, its status and tracking link will appear here.</p>
+          <div class="order-history-list" id="account-orders"></div>
+        </section>
+
+        <section class="account-section" aria-labelledby="addresses-heading">
+          <h2 id="addresses-heading">Saved delivery addresses</h2>
+          <p class="empty-inline" id="account-no-addresses" hidden>Save an address at checkout to make your next demo order quicker.</p>
+          <div class="saved-address-list" id="account-addresses"></div>
+        </section>
+
+        <section class="account-section" aria-labelledby="favorites-heading">
+          <h2 id="favorites-heading">Your favourites</h2>
+          <p class="empty-inline" id="account-no-favorites" hidden>Tap the heart on a dish to save it here.</p>
+          <div class="menu-grid" id="account-favorites"></div>
+          <p class="favorite-message" aria-live="polite"></p>
+        </section>
+      </section>
+      <p class="account-message" id="account-message" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer class="order-footer">
+    <div class="order-footer-inner container">
+      <div class="order-footer-brand">
+        <a class="footer-brand" href="index.html"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+        <p class="order-footer-note">Demo profile only. No real account or authentication is provided.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track order</a>
+        <a href="account.html">My account</a>
+        <a href="support.html">Help &amp; support</a>
+        <a href="index.html#about">Our story</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="order-footer-bottom container">
+      <span>© <span id="year"></span> The Food Factory</span>
+      <span>Prepared with care, served with warmth.</span>
+    </div>
+  </footer>
+  <script src="ordering.js"></script>
+</body>
+</html>

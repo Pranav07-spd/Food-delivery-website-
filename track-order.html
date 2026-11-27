@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Follow the simulated status of your Food Factory demo order.">
+  <title>Track order | The Food Factory</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ordering.css">
+</head>
+<body class="order-body">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="The Food Factory home"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track-order.html" aria-current="page">Track order</a></li>
+        <li><a href="account.html"><span data-account-link>Sign in</span></a></li>
+      </ul>
+      <a class="cart-button" href="cart.html" aria-label="Cart, 0 items"><span aria-hidden="true">🛍</span><span>Cart</span><span class="cart-count" aria-live="polite">0</span></a>
+    </nav>
+  </header>
+
+  <main class="order-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Track order</span></nav>
+      <div class="page-intro">
+        <p class="page-eyebrow">From our kitchen to your door</p>
+        <h1>Track your order.</h1>
+        <p>Follow each step of your latest order. Status updates are simulated for this front-end demo.</p>
+      </div>
+
+      <section class="tracking-panel" id="tracking-empty" hidden>
+        <h2 id="tracking-empty-title">No demo order to track yet</h2>
+        <p class="account-note" id="tracking-empty-message">Place a demo order and its progress will appear here. No restaurant or courier receives this order.</p>
+        <a class="button" href="menu.html">Explore the menu <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="text-link" href="account.html">View order history</a>
+      </section>
+
+      <section class="tracking-panel" id="tracking-content" hidden aria-labelledby="tracking-order-number">
+        <div class="tracking-order-picker" id="tracking-order-picker" hidden>
+          <label for="tracking-order-select">Track another order</label>
+          <select id="tracking-order-select"></select>
+        </div>
+        <div class="tracking-summary">
+          <div>
+            <p class="page-eyebrow">Order status</p>
+            <h2 id="tracking-order-number">Order</h2>
+            <p id="tracking-description"></p>
+          </div>
+          <span class="tracking-status" id="tracking-status"></span>
+        </div>
+        <section class="tracking-eta" aria-label="Delivery estimate">
+          <div>
+            <p class="page-eyebrow">Estimated delivery · demo</p>
+            <strong id="tracking-eta">About 30–40 minutes</strong>
+          </div>
+          <span id="tracking-progress-label">Step 1 of 4</span>
+        </section>
+        <progress class="tracking-progress" id="tracking-progress" max="3" value="0" aria-label="Order progress"></progress>
+        <ol class="tracking-steps" id="tracking-steps"></ol>
+        <div class="tracking-details">
+          <section class="tracking-detail-card" aria-labelledby="tracking-items-heading">
+            <h3 id="tracking-items-heading">In this order</h3>
+            <ul id="tracking-items"></ul>
+          </section>
+          <section class="tracking-detail-card" aria-labelledby="tracking-details-heading">
+            <h3 id="tracking-details-heading">Delivery details</h3>
+            <p id="tracking-order-date"></p>
+            <p id="tracking-last-updated"></p>
+            <p id="tracking-destination"></p>
+          </section>
+        </div>
+        <div class="summary-row total"><span>Demo order total</span><strong id="tracking-total"></strong></div>
+        <p class="tracking-note">This tracker is a local simulation only. It does not use GPS or contact a delivery partner.</p>
+        <div class="tracking-actions">
+          <button class="button" id="advance-tracking" type="button">Advance demo stage</button>
+          <a class="text-link" href="account.html">View order history</a>
+        </div>
+        <p class="tracking-message" id="tracking-message" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="order-footer">
+    <div class="order-footer-inner container">
+      <div class="order-footer-brand">
+        <a class="footer-brand" href="index.html"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+        <p class="order-footer-note">Simulated demo tracking only. No live location is collected.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track order</a>
+        <a href="account.html">My account</a>
+        <a href="support.html">Help &amp; support</a>
+        <a href="index.html#about">Our story</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="order-footer-bottom container">
+      <span>© <span id="year"></span> The Food Factory</span>
+      <span>Prepared with care, served with warmth.</span>
+    </div>
+  </footer>
+  <script src="ordering.js"></script>
+</body>
+</html>

@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flavour worth gathering for. Discover freshly made favourites at The Food Factory.">
+  <title>The Food Factory | Flavour worth gathering for</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ordering.css">
+  <style>
+    :root {
+      --cream: #f5efe3;
+      --paper: #fffcf5;
+      --accent: #b18b4d;
+      --accent-dark: #785927;
+      --brown: #2b2118;
+      --muted: #756a5d;
+      --green: #1d4034;
+      --line: #e2d5bf;
+      --shadow: 0 20px 48px rgba(43, 33, 24, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--brown);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(226, 213, 191, 0.85);
+      background: rgba(245, 239, 227, 0.97);
+      backdrop-filter: blur(14px);
+    }
+
+    .navbar {
+      display: flex;
+      min-height: 82px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.36rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent-dark);
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a[aria-current="page"]::after {
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      content: "";
+    }
+
+    .cart-button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 9px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .cart-count {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--brown);
+      font-size: 0.75rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--brown);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 92px 0 100px;
+      background: linear-gradient(125deg, #17392f 0%, #244b3d 58%, #1b4034 100%);
+      color: var(--paper);
+    }
+
+    .hero::before {
+      position: absolute;
+      top: 24px;
+      right: -120px;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: rgba(220, 191, 133, 0.1);
+      content: "";
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      align-items: center;
+      gap: 65px;
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 17px;
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: #dec38f;
+    }
+
+    .eyebrow::before {
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Cormorant Garamond", serif;
+    }
+
+    h1 {
+      max-width: 550px;
+      margin-bottom: 20px;
+      font-size: clamp(3rem, 6vw, 5rem);
+      letter-spacing: -0.025em;
+      line-height: 0.98;
+    }
+
+    h1 span {
+      color: #d7b574;
+    }
+
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 470px;
+      margin-bottom: 28px;
+      color: rgba(255, 252, 245, 0.78);
+      font-size: 1.05rem;
+    }
+
+    .hero h1 {
+      color: var(--paper);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--green);
+      color: white;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #112d25;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      color: rgba(255, 252, 245, 0.74);
+      font-size: 0.86rem;
+    }
+
+    .rating-stars {
+      color: var(--accent);
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 450px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      top: 0;
+      right: 12px;
+      width: 85%;
+      height: 435px;
+      border: 1px solid rgba(220, 191, 133, 0.48);
+      border-radius: 48% 48% 8px 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-sticker {
+      position: absolute;
+      right: 0;
+      bottom: 24px;
+      display: grid;
+      width: 116px;
+      height: 116px;
+      place-items: center;
+      border: 8px solid #244b3d;
+      border-radius: 50%;
+      background: #d4b16f;
+      color: #2b2118;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      transform: rotate(9deg);
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .hero .button {
+      background: #d4b16f;
+      color: #2b2118;
+    }
+
+    .hero .button:hover {
+      background: #e2c58d;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+    }
+
+    .section-heading > p {
+      max-width: 360px;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .menu-section {
+      background: #eee6d8;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-button {
+      min-height: 40px;
+      padding: 0 17px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: all 160ms ease;
+    }
+
+    .filter-button:hover,
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .menu-card {
+      overflow: hidden;
+      border: 1px solid rgba(226, 213, 191, 0.95);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 12px 30px rgba(43, 33, 24, 0.055);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-card[hidden] {
+      display: none;
+    }
+
+    .menu-image {
+      height: 220px;
+    }
+
+    .menu-card-content {
+      padding: 19px;
+    }
+
+    .menu-card-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.42rem;
+      line-height: 1.2;
+    }
+
+    .price {
+      flex: 0 0 auto;
+      color: #000;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .menu-card p {
+      min-height: 44px;
+      margin-bottom: 17px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .menu-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .food-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.77rem;
+    }
+
+    .food-tag::before {
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      background: var(--green);
+      content: "";
+    }
+
+    .food-tag.non-veg::before {
+      border-color: #b94d3b;
+      background: #b94d3b;
+    }
+
+    .food-tag.dessert::before {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .add-button {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--accent-dark);
+      cursor: pointer;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      transition: all 160ms ease;
+    }
+
+    .add-button:hover {
+      border-color: var(--green);
+      background: var(--green);
+      color: white;
+    }
+
+    .cart-message {
+      min-height: 25px;
+      margin: 18px 0 0;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .about-grid {
+      display: grid;
+      align-items: center;
+      gap: 78px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .about-visual {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .about-photo {
+      width: 88%;
+      height: 410px;
+      border: 1px solid rgba(177, 139, 77, 0.42);
+      border-radius: 8px 90px 8px 8px;
+    }
+
+    .about-badge {
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      display: grid;
+      width: 130px;
+      height: 130px;
+      align-content: center;
+      border: 7px solid var(--cream);
+      border-radius: 50%;
+      background: #eadbb9;
+      text-align: center;
+    }
+
+    .about-badge strong {
+      color: var(--accent-dark);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.85rem;
+      line-height: 1.1;
+    }
+
+    .about-badge span {
+      color: var(--muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .about-copy h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    .about-copy > p:not(.eyebrow) {
+      margin-bottom: 15px;
+      color: var(--muted);
+    }
+
+    .about-perks {
+      display: grid;
+      gap: 14px;
+      margin-top: 25px;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .perk-icon {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: #eadbb9;
+    }
+
+    .contact-section {
+      background: #eee6d8;
+    }
+
+    .contact-grid {
+      display: grid;
+      align-items: start;
+      gap: 60px;
+      grid-template-columns: 0.82fr 1.18fr;
+    }
+
+    .contact-copy h2 {
+      margin-bottom: 15px;
+      font-size: clamp(2.5rem, 4vw, 3.6rem);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    .contact-copy > p:not(.eyebrow) {
+      color: var(--muted);
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 17px;
+      margin-top: 27px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.91rem;
+      font-weight: 600;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .form-field.full-width,
+    .form-submit,
+    .form-message {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      outline: none;
+      background: var(--paper);
+      color: var(--brown);
+      font-size: 0.9rem;
+    }
+
+    .form-field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(177, 139, 77, 0.2);
+    }
+
+    .form-submit {
+      justify-self: start;
+    }
+
+    .form-message {
+      min-height: 24px;
+      margin: -5px 0 0;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .site-footer {
+      padding: 30px 0;
+      background: var(--brown);
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.84rem;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-content p {
+      margin: 0;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: white;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(177, 139, 77, 0.78);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid {
+        gap: 35px;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-photo {
+        width: 92%;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        gap: 38px;
+      }
+
+      .contact-grid {
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      html {
+        scroll-padding-top: 72px;
+      }
+
+      .container {
+        width: min(100% - 32px, 480px);
+      }
+
+      .navbar {
+        min-height: 68px;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 1.06rem;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+        flex: 0 0 auto;
+        place-items: center;
+        margin-left: auto;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 14px;
+        border-bottom: 1px solid var(--line);
+        background: var(--cream);
+        box-shadow: 0 12px 18px rgba(45, 54, 38, 0.06);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 11px 0;
+      }
+
+      .cart-button {
+        min-height: 40px;
+        gap: 6px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+      }
+
+      .cart-count {
+        width: 21px;
+        height: 21px;
+      }
+
+      .hero {
+        padding: 48px 0 55px;
+      }
+
+      .hero::before {
+        top: auto;
+        right: -160px;
+        bottom: -70px;
+        width: 290px;
+        height: 290px;
+      }
+
+      .hero-grid {
+        gap: 20px;
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        max-width: 440px;
+        font-size: clamp(3rem, 13vw, 4rem);
+      }
+
+      .hero-copy > p:not(.eyebrow) {
+        font-size: 0.97rem;
+      }
+
+      .hero-note {
+        margin-top: 22px;
+      }
+
+      .hero-visual {
+        min-height: 310px;
+        margin-top: 4px;
+      }
+
+      .hero-photo {
+        right: 18px;
+        width: 88%;
+        height: 295px;
+      }
+
+      .hero-sticker {
+        right: 0;
+        bottom: 0;
+        width: 98px;
+        height: 98px;
+        font-size: 0.9rem;
+      }
+
+      .section {
+        padding: 65px 0;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .section-heading > p {
+        margin: 0;
+      }
+
+      .menu-grid {
+        gap: 15px;
+        grid-template-columns: 1fr;
+      }
+
+      .menu-image {
+        height: 220px;
+      }
+
+      .menu-card-content {
+        padding: 17px;
+      }
+
+      .menu-card p {
+        min-height: 0;
+      }
+
+      .filters {
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .filter-button {
+        padding: 0 13px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        gap: 30px;
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        min-height: 330px;
+      }
+
+      .about-photo {
+        height: 310px;
+      }
+
+      .about-badge {
+        width: 110px;
+        height: 110px;
+      }
+
+      .about-perks {
+        gap: 12px;
+      }
+
+      .contact-form {
+        gap: 14px;
+        padding: 20px;
+        grid-template-columns: 1fr;
+      }
+
+      .form-field,
+      .form-field.full-width,
+      .form-submit,
+      .form-message {
+        grid-column: auto;
+      }
+
+      .footer-content {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="The Food Factory home">
+        <img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">
+        The Food Factory
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track-order.html">Track order</a></li>
+        <li><a href="account.html"><span data-account-link>Sign in</span></a></li>
+      </ul>
+      <a class="cart-button" href="cart.html" aria-label="Cart, 0 items">
+        <span aria-hidden="true">🛍</span>
+        <span>Cart</span>
+        <span class="cart-count" aria-live="polite">0</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow">Made fresh, made memorable</p>
+          <h1>Flavour worth<br>gathering <span>for.</span></h1>
+          <p>Fresh ingredients, big-hearted flavours, and a table always ready for one more. Come hungry, leave happy.</p>
+          <a class="button" href="menu.html">Explore our menu <span aria-hidden="true">&nbsp;→</span></a>
+          <div class="hero-note">
+            <span class="rating-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+            <span>Loved by our neighbourhood, every day.</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="A colourful, freshly prepared salad bowl">
+          <div class="hero-sticker">Crafted<br>with care<br>daily</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-strip" aria-label="Ordering benefits">
+      <div class="service-strip-inner container">
+        <div><span class="service-icon" aria-hidden="true">✦</span><strong>Freshly prepared</strong><span>Made to order, every time</span></div>
+        <div><span class="service-icon" aria-hidden="true">◷</span><strong>At your door in 30–40 min</strong><span>Fast, careful local delivery</span></div>
+        <div><span class="service-icon" aria-hidden="true">⌑</span><strong>Simple, guided checkout</strong><span>Review your order before checkout</span></div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A menu for every craving</p>
+            <h2>Customer favourites</h2>
+          </div>
+          <p>Thoughtful ingredients, generous portions, and flavours worth coming back for.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter menu by category">
+          <button class="filter-button" type="button" data-filter="All" aria-pressed="true">All dishes</button>
+          <button class="filter-button" type="button" data-filter="Veg" aria-pressed="false">Veg</button>
+          <button class="filter-button" type="button" data-filter="Non-Veg" aria-pressed="false">Non-Veg</button>
+          <button class="filter-button" type="button" data-filter="Desserts" aria-pressed="false">Desserts</button>
+          <button class="filter-button" type="button" data-filter="Beverages" aria-pressed="false">Beverages</button>
+        </div>
+
+        <div class="menu-grid" id="featured-menu"></div>
+        <div class="menu-preview-footer">
+          <p class="cart-message" aria-live="polite"></p>
+          <a class="button" href="menu.html">Explore the full menu <span aria-hidden="true">&nbsp;→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="about-grid container">
+        <div class="about-visual">
+          <img class="about-photo" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Friends enjoying a meal together at a restaurant" loading="lazy">
+          <div class="about-badge"><strong>Since<br>2018</strong><span>cooking with heart</span></div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">A seat at our table</p>
+          <h2>A neighbourhood kitchen with a big heart.</h2>
+          <p>We started The Food Factory with one simple idea: everyday food should feel a little special. So we cook from scratch, source fresh ingredients, and add a generous pinch of joy to every plate.</p>
+          <p>Whether it's a quick lunch or a long catch-up, there's always room for you here.</p>
+          <div class="about-perks">
+            <div class="perk"><span class="perk-icon" aria-hidden="true">🥬</span>Fresh, local ingredients</div>
+            <div class="perk"><span class="perk-icon" aria-hidden="true">🧡</span>Made with care</div>
+            <div class="perk"><span class="perk-icon" aria-hidden="true">🍽️</span>Something for everyone</div>
+            <div class="perk"><span class="perk-icon" aria-hidden="true">😊</span>Always a warm welcome</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="contact-grid container">
+        <div class="contact-copy">
+          <p class="eyebrow">We'd love to hear from you</p>
+          <h2>Let's make you something lovely.</h2>
+          <p>Questions, a special request, or ready to order? Drop us a note and our friendly team will be in touch.</p>
+          <div class="contact-details">
+            <div class="contact-detail"><span aria-hidden="true">📍</span> 24 Market Lane, Your Neighbourhood</div>
+            <div class="contact-detail"><span aria-hidden="true">📞</span> +91 98765 43210</div>
+            <div class="contact-detail"><span aria-hidden="true">🕒</span> Every day, 11:00 AM – 10:00 PM</div>
+          </div>
+        </div>
+        <form class="contact-form">
+          <div class="form-field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="e.g. Alex Sharma" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" pattern="\+?[0-9\s]{7,20}" title="Enter 7 to 20 digits, optionally starting with +. Spaces are allowed." required>
+          </div>
+          <div class="form-field full-width">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="form-field full-width">
+            <label for="message">Your message or order</label>
+            <textarea id="message" name="message" placeholder="Tell us what you're craving..." minlength="5" required></textarea>
+          </div>
+          <button class="button form-submit" type="submit">Send your note <span aria-hidden="true">&nbsp;→</span></button>
+          <p class="form-message" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="order-footer">
+    <div class="order-footer-inner container">
+      <div class="order-footer-brand">
+        <a class="footer-brand" href="index.html"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+        <p class="order-footer-note">A little taste of happy, made fresh. Demo ordering only; no real orders are processed.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track order</a>
+        <a href="account.html">My account</a>
+        <a href="support.html">Help &amp; support</a>
+        <a href="index.html#about">Our story</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="order-footer-bottom container">
+      <span>© <span id="year"></span> The Food Factory</span>
+      <span>Prepared with care, served with warmth.</span>
+    </div>
+  </footer>
+
+  <script src="ordering.js"></script>
+</body>
+</html>

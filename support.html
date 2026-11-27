@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find answers and create a local demo support request for The Food Factory.">
+  <title>Help &amp; Support | The Food Factory</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ordering.css">
+</head>
+<body class="order-body">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="The Food Factory home"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#about">About us</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="track-order.html">Track order</a></li>
+        <li><a href="account.html"><span data-account-link>Sign in</span></a></li>
+      </ul>
+      <a class="cart-button" href="cart.html" aria-label="Cart, 0 items"><span aria-hidden="true">🛍</span><span>Cart</span><span class="cart-count" aria-live="polite">0</span></a>
+    </nav>
+  </header>
+
+  <main class="order-main">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Help &amp; Support</span></nav>
+      <div class="page-intro">
+        <p class="page-eyebrow">We're here to help</p>
+        <h1>Help &amp; Support.</h1>
+        <p>Browse quick answers or try the demo support form. This website does not connect to a real support team.</p>
+      </div>
+
+      <div class="support-grid">
+        <section class="support-card" aria-labelledby="faq-heading">
+          <p class="page-eyebrow">Quick answers</p>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <div class="support-faq">
+            <details>
+              <summary>How do I place an order?</summary>
+              <p>Choose dishes from the menu, add them to your cart, and complete the demo checkout form. No restaurant receives the order.</p>
+            </details>
+            <details>
+              <summary>Can I see a live delivery location?</summary>
+              <p>No. The tracking page is a local simulation. Use its button to advance the order through the demo stages; it does not use GPS or contact a courier.</p>
+            </details>
+            <details>
+              <summary>Will I be charged for an order?</summary>
+              <p>No. Checkout and online payment are simulated in this front-end demo. No payment details are collected or processed.</p>
+            </details>
+            <details>
+              <summary>Where are my profile and saved addresses kept?</summary>
+              <p>Demo profile, favorites, addresses, and orders are stored in this browser only. The demo profile does not use a password or provide secure authentication.</p>
+            </details>
+            <details>
+              <summary>Will someone reply to my support request?</summary>
+              <p>No. The form only creates a demo reference on this device. It does not send your message or contact a support agent.</p>
+            </details>
+          </div>
+          <div class="support-shortcuts">
+            <a class="text-link" href="track-order.html">Track a demo order</a>
+            <a class="text-link" href="account.html">Visit your account</a>
+            <a class="text-link" href="index.html#contact">Contact page</a>
+          </div>
+        </section>
+
+        <section class="support-card" aria-labelledby="support-form-heading">
+          <p class="page-eyebrow">Demo support desk</p>
+          <h2 id="support-form-heading">What can we help with?</h2>
+          <p class="support-note">For this demo, your name and email are used only for in-browser form validation. They are not sent or saved. Only a ticket reference and topic are kept locally.</p>
+          <form class="support-form" id="support-form">
+            <label for="support-name">Your name
+              <input id="support-name" name="name" type="text" autocomplete="name" minlength="2" placeholder="e.g. Alex Sharma" required>
+            </label>
+            <label for="support-email">Email address
+              <input id="support-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            </label>
+            <label for="support-order-id">Order number <span class="optional-label">(optional)</span>
+              <input id="support-order-id" name="orderId" type="text" placeholder="e.g. FF-12345678">
+            </label>
+            <label for="support-topic">How can we help?
+              <select id="support-topic" name="topic" required>
+                <option value="">Choose a topic</option>
+                <option value="Order tracking">Order tracking</option>
+                <option value="Menu and dietary information">Menu and dietary information</option>
+                <option value="Payment and checkout">Payment and checkout</option>
+                <option value="Account and saved address">Account and saved address</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label for="support-details">Tell us a little more
+              <textarea id="support-details" name="message" minlength="12" placeholder="Describe what you need help with..." required></textarea>
+            </label>
+            <button class="button" type="submit">Create demo support request <span aria-hidden="true">&nbsp;→</span></button>
+          </form>
+          <div class="support-confirmation" id="support-confirmation" hidden aria-live="polite">
+            <span class="support-confirmation-mark" aria-hidden="true">✓</span>
+            <h3>Demo request created</h3>
+            <p>Reference <strong id="support-ticket-number"></strong> · <span id="support-ticket-topic"></span></p>
+            <p class="support-note">This reference is stored in this browser only. No support team has been contacted.</p>
+          </div>
+          <p class="support-message" id="support-message" aria-live="polite"></p>
+          <button class="text-button" id="new-support-request" type="button" hidden>Create another demo request</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="order-footer">
+    <div class="order-footer-inner container">
+      <div class="order-footer-brand">
+        <a class="footer-brand" href="index.html"><img class="brand-mark" src="logo.svg" alt="" aria-hidden="true">The Food Factory</a>
+        <p class="order-footer-note">Demo support only. No requests are sent to a support team.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track order</a>
+        <a href="account.html">My account</a>
+        <a href="support.html">Help &amp; support</a>
+        <a href="index.html#about">Our story</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="order-footer-bottom container">
+      <span>© <span id="year"></span> The Food Factory</span>
+      <span>Prepared with care, served with warmth.</span>
+    </div>
+  </footer>
+  <script src="ordering.js"></script>
+</body>
+</html>
